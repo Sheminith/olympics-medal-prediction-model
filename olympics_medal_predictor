@@ -1416,8 +1416,81 @@
   },
   {
    "cell_type": "code",
-   "execution_count": null,
+   "execution_count": 83,
    "id": "3839100a-ce95-4dbe-a504-e5ddb1196d95",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# ================================= MEASURE THE ERROR ================================= #"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 84,
+   "id": "d8fc6c58-2738-4ff0-8fc0-7067a08acb52",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from sklearn.metrics import mean_absolute_error"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 85,
+   "id": "31590040-22b7-40f2-8b8b-0db7398062d4",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "3.2987654320987656"
+      ]
+     },
+     "execution_count": 85,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Get the error\n",
+    "error = mean_absolute_error(test[\"medals\"], test[\"predictions\"])\n",
+    "error"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 86,
+   "id": "611fd464-e084-43a8-a4bd-8c45bebf0b9f",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "count    2014.000000\n",
+       "mean       10.990070\n",
+       "std        33.627528\n",
+       "min         0.000000\n",
+       "25%         0.000000\n",
+       "50%         0.000000\n",
+       "75%         5.000000\n",
+       "max       442.000000\n",
+       "Name: medals, dtype: float64"
+      ]
+     },
+     "execution_count": 86,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Makesure the error is below the standard deviation of the target column\n",
+    "teams.describe()[\"medals\"] # 3.29 < 33.62 (GOOD)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "fedd8023-6217-42fc-9f87-e5476bc5c084",
    "metadata": {},
    "outputs": [],
    "source": []
